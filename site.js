@@ -158,6 +158,7 @@
     heroLand();
     // Header: a small Ekam lands in the bar as the page opens, just after the big one.
     var mini = stage(document.querySelector('.mini-ekam .ekam'));
+    if (mini && !mini.parentNode.offsetParent) mini = null; // hidden on a phone (styles.css): nothing to land or take off
     if (mini) setTimeout(function () { land(mini); }, 900);
     // Footer: he lands on guard when you reach him.
     var guard = 'IntersectionObserver' in window ? stage(document.querySelector('.guard .ekam')) : null;
