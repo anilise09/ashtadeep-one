@@ -372,6 +372,8 @@ a:hover {
     margin-left: auto;
   }
 }
+/* The header button stays on one line; between 421px and 520px the logo gives way, not the button. */
+.nav-cta .btn.sm { white-space: nowrap; flex: none; }
 @media (max-width: 420px) {
   .nav-cta .btn.sm {
     display: none;
