@@ -1,4 +1,4 @@
-/* The product website. Light only, like the company site. Colors follow the app's brand (src/brand.ts:
+/* The product website. Light by default, dark when the visitor picks it (the dome switch). Colors follow the app's brand (src/brand.ts:
    themeLight #5b3df5, mark gradient #4338ca to #8b3dff); each app tile uses that app's own accent. */
 
 @font-face {
@@ -1277,3 +1277,36 @@ a:hover {
 @media (prefers-reduced-motion: reduce) { .ekam.dropin, .ekam.launch { animation: none; } }
 @media (max-width: 900px) { .mini-ekam { margin-left: auto; } .nav-cta { margin-left: 0; } }
 @media (max-width: 560px) { .guard { gap: 24px; } .guard .fig { width: 96px; } }
+
+
+/* ===== Dark theme: the dome switch. The page is light until the visitor picks dark; the choice stays in this browser. ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wash: #0e0c1e;
+  --wash-2: #16132c;
+  --surface: #1a1733;
+  --ink: #f1effc;
+  --ink-2: #c4c0dc;
+  --ink-3: #a29ebf;
+  --line: #2d2950;
+  --brand: #9a86ff;
+  --brand-ink: #b8abff;
+  --glass: rgb(26 23 51 / 0.78);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -18px rgb(0 0 0 / 0.7);
+  --shadow-win: 0 2px 4px rgb(0 0 0 / 0.4), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+:root[data-theme="dark"] body { background: var(--wash); }
+
+/* The dome switch: a sun on the horizon by day, a moon under the dome at night. */
+.mode { flex: none; width: 64px; height: 44px; padding: 0; border-radius: var(--pill); border: 1.5px solid var(--line); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+.mode:hover { background: var(--wash-2); }
+.dome { position: relative; box-sizing: content-box; width: 26px; height: 13px; border-radius: 26px 26px 0 0; background: #ffb83d; border-bottom: 2px solid var(--ink-2); transition: background-color 300ms ease; }
+.dome::before { content: ""; position: absolute; left: 6px; top: 3px; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset -3px -1px 0 0 var(--ink); opacity: 0; transition: opacity 300ms ease; }
+:root[data-theme="dark"] .dome { background: #2b2370; }
+:root[data-theme="dark"] .dome::before { opacity: 1; }
+@media (max-width: 900px) { .mode { width: 52px; height: 40px; } }
+:root[data-theme="dark"] .em { background-image: linear-gradient(100deg, #a99bff, #d29bff); }
+:root[data-theme="dark"] .company-band { background: linear-gradient(180deg, var(--wash), var(--wash-2)); }
+:root[data-theme="dark"] .lockup { background: #fff8ec; border-radius: 18px; padding: 14px 22px; }
+:root[data-theme="dark"] .lockup img { display: block; width: 190px; }

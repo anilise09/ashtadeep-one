@@ -1,8 +1,30 @@
-// The site's only script: a shadow under the menu once the page scrolls, the phone menu closing after a
+// The site's only script: the dark/light switch, a shadow under the menu once the page scrolls, the phone menu closing after a
 // choice, and content rising into place once as it scrolls in. The page reads the same without it.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
+  // The dark / light switch. The page is light until the visitor picks dark; the choice is kept in this browser
+  // only (one word under one key). This file loads in the head, so the saved choice applies before the first paint.
+  try {
+    if (localStorage.getItem('one-theme') === 'dark') root.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var modeBtn = document.querySelector('[data-mode]');
+    if (!modeBtn) return;
+    var sync = function () {
+      modeBtn.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+    };
+    sync();
+    modeBtn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      if (dark) root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      try {
+        localStorage.setItem('one-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+      sync();
+    });
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     var nav = document.querySelector('.nav');
