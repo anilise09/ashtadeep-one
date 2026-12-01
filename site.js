@@ -77,8 +77,8 @@
     if (!canFly) return;
     var W = 328, H = 440;
     var SHEETS = {
-      takeoff: { src: 'assets/mascot/ekam-takeoff-sheet.webp', n: 47, cols: 8 },
-      idle: { src: 'assets/mascot/ekam-idle-sheet.webp', n: 50, cols: 8 },
+      takeoff: { src: '/assets/mascot/ekam-takeoff-sheet.webp', n: 47, cols: 8 },
+      idle: { src: '/assets/mascot/ekam-idle-sheet.webp', n: 50, cols: 8 },
     };
     var CLIP = { land: 2611, takeoff: 3133 }; // 47 frames at 18 and 15 a second
     var loaded = {};
